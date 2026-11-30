@@ -371,6 +371,27 @@
       .partner-page .partner-contact { padding:40px 0 44px; background:#fff; color:var(--ink); border-top:1px solid var(--line); }
       .partner-contact h2 { display:none; }
     }
+    /* ===== Mobile: menu scrim + extra breathing room ===== */
+    .scrim { display:none; }
+    @media (max-width:760px) {
+      .scrim { display:block; position:fixed; inset:0; z-index:35; background:rgba(255,255,255,.28); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s .3s; }
+      body.menu-open .scrim { opacity:1; visibility:visible; transition:opacity .3s ease, visibility 0s; }
+      body.menu-open { overflow:hidden; }
+
+      main h1 { margin-bottom:26px !important; }
+      .home-page .home-hero h1 { margin-bottom:0 !important; }
+      .about-page .about-hero { padding:84px 0 80px; }
+      .event-page .event-hero { padding:84px 0 56px; }
+      .event-meta { margin-top:40px; }
+      .event-page .section { padding-top:40px; }
+      .event-layout { gap:40px; }
+      .ticket-panel .price { margin-bottom:22px; padding-bottom:22px; }
+      .partner-page .partner-hero { padding:84px 0 52px; }
+      .partner-hero h1 { margin-bottom:0 !important; }
+      .about-page main > .section:first-of-type { padding-top:20px; }
+      .partner-page .partner-contact { padding:52px 0 56px; }
+      footer { padding:34px 0 38px; }
+    }
   </style>
 </head>
 <body>
@@ -387,6 +408,7 @@
       </nav>
     </div>
   </header>
+  <div class="scrim" aria-hidden="true"></div>
   <main id="top" class="about-page">
     <section class="about-hero"><div class="wrap"><div><span class="eyebrow">About the exchange</span><h1>Ambition deserves <em>access.</em></h1></div><p class="about-lede d-only">The Latin Leadership Exchange is being developed to connect Latino professionals and organisations around progression into leadership.</p><p class="about-lede m-only">Connecting Latino professionals and organisations around leadership.</p></div></section>
     <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is everywhere. Opportunity should be, too.</h2></div><div data-acc-body><p>Career paths are shaped by more than ability. Relationships, sponsorship and access to influential rooms can all make a difference.</p><p>We’re developing a one-off forum where Latino professionals, allies and organisations can share experience and explore practical ways to widen routes into corporate leadership.</p><a class="text-link" href="event.html">Explore the proposed event →</a></div></div></section>
@@ -428,7 +450,7 @@
       const mq = window.matchMedia('(max-width:760px)');
       const header = document.querySelector('header');
       const btn = header.querySelector('.menu-btn');
-      const setMenu = open => { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+      const setMenu = open => { header.classList.toggle('open', open); document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); };
       btn.addEventListener('click', e => { e.stopPropagation(); setMenu(!header.classList.contains('open')); });
       document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
