@@ -491,13 +491,20 @@
       .about-page .section.alt > .wrap { color:var(--ink); padding:0; }
       .about-page .about-hero > .wrap, .event-page .event-hero > .wrap { color:#fff; padding:0; }
     }
+    /* ===== Wordmark: no circle mark, same elegant serif as the headlines ===== */
+    .brand .mark { display:none; }
+    .brand { gap:0; font-size:22px; font-weight:400; letter-spacing:-.025em; line-height:1; }
+    @media (max-width:760px) {
+      .brand { font-size:19px; letter-spacing:-.02em; }
+    }
+    @media (max-width:360px) { .brand { font-size:16px; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="The Latin Leadership Exchange home"><span class="mark" aria-hidden="true">L</span><span>The Latin Leadership Exchange</span></a>
+      <a class="brand" href="index.html" aria-label="The Latin Leadership Exchange home"><span>The Latin Leadership Exchange</span></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
