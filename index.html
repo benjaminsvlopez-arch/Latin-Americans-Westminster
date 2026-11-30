@@ -116,9 +116,16 @@
       .event-box { padding:25px; }
       .foot { flex-direction:column; }
     }
-    /* Home: white-led composition with one deep typographic panel */
+    /* Home: responsive editorial layout */
     .home-page .home-hero { padding:88px 0 96px; background:#fff; animation:none; }
-    .home-hero-grid { display:block; max-width:900px; }
+    .home-hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(285px,.8fr); align-items:center; gap:56px; }
+    .desktop-overview { padding:25px; border:1px solid var(--line); border-top:3px solid var(--coral); background:#f7f8fb; }
+    .desktop-overview h2 { margin:11px 0; color:var(--green); font-size:30px; line-height:1.08; font-weight:400; }
+    .desktop-overview p { color:var(--muted); font-size:14px; }
+    .overview-row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid var(--line); font-size:13px; }
+    .overview-row span { color:var(--muted); }
+    .overview-row strong { text-align:right; font-weight:400; }
+    .mobile-aims { display:none; }
     .home-page .home-hero .eyebrow, .home-page .home-hero h1, .home-page .home-hero .intro, .home-page .home-hero .actions { animation:arrive .85s both; }
     .home-page .home-hero h1 { animation-delay:.1s; }
     .home-page .home-hero .intro { animation-delay:.2s; }
@@ -128,45 +135,18 @@
     .home-page .home-hero h1::after { content:""; display:block; width:48px; height:2px; margin-top:18px; background:#244e9b; }
     .home-page .home-hero .eyebrow { color:var(--coral); }
     .home-page .button { background:var(--green); border-color:var(--green); }
-    .home-page .event-box { border-color:var(--green); background:var(--green); background-size:auto; animation:none; }
     .home-page .section.alt { background:#f2f4f8; color:var(--ink); }
     .home-page .section.alt::after { display:none; }
     .home-page .section.alt .eyebrow { color:var(--coral); }
     .home-page .section.alt .section-lede { color:var(--muted); }
     .home-page .section.alt .card { border-color:var(--line); border-top:2px solid var(--coral); }
     @media(max-width:760px) { .home-page .home-hero { padding:58px 0; } }
-    /* A compact pinned story: the exchange structure assembles from voices, routes and access. */
     .home-page .home-hero { padding:50px 0 26px; }
     .home-page .home-hero .eyebrow, .home-page .home-hero h1, .home-page .home-hero .intro, .home-page .home-hero .actions { animation:arrive .8s both; }
     .home-page .home-hero h1 { animation-delay:.1s; }
     .home-page .home-hero .intro { animation-delay:.2s; }
     .home-page .home-hero .actions { animation-delay:.3s; }
     .home-page .home-hero .button { background:var(--green); border-color:var(--green); }
-    .home-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:30px; padding-top:15px; border-top:1px solid var(--line); }
-    .home-meta span { display:block; color:var(--coral); font:700 10px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
-    .home-meta strong { display:block; margin-top:4px; font-size:14px; font-weight:400; }
-    .exchange-story { height:180svh; background:#f3f5f8; }
-    .exchange-pin { position:sticky; top:0; display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:28px; width:min(1120px,calc(100% - 40px)); height:100svh; min-height:620px; margin:auto; overflow:hidden; }
-    .exchange-copy { z-index:2; }
-    .exchange-copy .eyebrow { color:var(--coral); }
-    .exchange-copy h2 { max-width:440px; margin:12px 0; color:var(--green); font-size:clamp(36px,4.5vw,60px); line-height:1.02; font-weight:400; letter-spacing:-.04em; }
-    .exchange-copy > p { max-width:380px; color:var(--muted); font-size:15px; }
-    .exchange-notes { margin-top:24px; border-top:1px solid #cdd3df; }
-    .exchange-note { display:grid; grid-template-columns:32px 1fr; gap:10px; padding:11px 0; border-bottom:1px solid #cdd3df; opacity:.45; transition:opacity .3s ease; }
-    .exchange-note.is-active { opacity:1; }
-    .exchange-note b { color:var(--coral); font:700 10px Arial,sans-serif; }
-    .exchange-note span { font-size:14px; }
-    .exchange-art { width:100%; max-height:88svh; }
-    .exchange-art .frame { fill:none; stroke:#101b3b; stroke-width:18; stroke-linecap:square; }
-    .exchange-art .block { fill:#101b3b; }
-    .exchange-art .side { fill:#26365a; }
-    .exchange-art .blue { fill:#244e9b; }
-    .exchange-art .white { fill:#fff; }
-    .exchange-art .route { fill:none; stroke:#244e9b; stroke-width:3; stroke-dasharray:5 9; transition:opacity .15s linear; }
-    .exchange-art .fine { fill:none; stroke:#fff; stroke-width:1.5; opacity:.7; }
-    .exchange-art .word { fill:#101b3b; font:700 11px Arial,sans-serif; letter-spacing:1.6px; }
-    .exchange-art .tiny { fill:#687286; font:10px Arial,sans-serif; letter-spacing:1px; }
-    .exchange-art [data-piece] { transform-box:fill-box; transform-origin:center; }
     .home-page .section.alt { background:#fff; color:var(--ink); }
     .home-page .section.alt::after { display:none; }
     .home-page .section.alt .eyebrow { color:var(--coral); }
@@ -181,17 +161,14 @@
     .home-page .event-box .detail strong { color:#fff; }
     @media(max-width:760px) {
       .home-page .home-hero { padding:44px 0 22px; }
-      .home-meta { grid-template-columns:1fr; gap:9px; margin-top:22px; }
-      .home-meta>div { display:flex; justify-content:space-between; gap:10px; }
-      .exchange-story { height:195svh; }
-      .exchange-pin { grid-template-columns:1fr; grid-template-rows:auto 1fr; gap:0; width:min(100% - 30px,600px); min-height:0; padding:22px 0; }
-      .exchange-copy h2 { max-width:580px; font-size:34px; }
-      .exchange-copy>p { margin:6px 0; font-size:13px; }
-      .exchange-notes { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:12px; }
-      .exchange-note { grid-template-columns:1fr; gap:4px; padding:8px 3px; }
-      .exchange-note span { font-size:11px; line-height:1.2; }
-      .exchange-art { max-height:55svh; }
+      .home-hero-grid { display:block; }
+      .desktop-overview { display:none; }
+      .home-page .section.alt .cards { display:none; }
+      .home-page .mobile-aims { display:block; margin:23px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--green); font-size:14px; letter-spacing:.04em; }
       .home-page .event-box { grid-template-columns:1fr; gap:20px; padding:25px; }
+      .home-page .event-box .details { grid-template-columns:1fr 1fr; gap:6px 12px; padding:12px; }
+      .home-page .event-box .detail { display:block; padding:7px 2px; }
+      .home-page .event-box .detail strong { display:block; margin-top:3px; text-align:left; font-size:12px; }
     }
     @media(max-width:480px) {
       .wrap { width:calc(100% - 28px); }
@@ -202,7 +179,6 @@
       header .nav > nav > .button { min-height:42px; margin-left:auto; padding:10px 12px; font-size:10px; }
       h1 { font-size:clamp(42px,12vw,54px); }
       .home-page .home-hero h1 { font-size:clamp(44px,13vw,60px); }
-      .home-meta strong { max-width:65%; text-align:right; }
       .intro { font-size:17px; }
       .section h2,.cta h2 { font-size:clamp(30px,9vw,40px); }
       .button { min-height:44px; }
@@ -237,6 +213,7 @@
           <p class="intro">A gathering for Latino professionals, allies and organisations working to open more routes into leadership and the corporate world.</p>
           <div class="actions"><a class="button" href="event.html">Explore the event</a><a class="text-link" href="about.html">Discover the purpose ↓</a></div>
         </div>
+        <aside class="desktop-overview"><span class="eyebrow">The gathering</span><h2>One room. New routes forward.</h2><p>A ticketed event for Latino professionals, allies and organisations exploring progression into corporate leadership.</p><div class="overview-row"><span>Format</span><strong>One-off forum</strong></div><div class="overview-row"><span>Venue</span><strong>Parliament, proposed</strong></div><div class="overview-row"><span>Tickets</span><strong>Details to follow</strong></div><a class="text-link" href="event.html">View event details →</a></aside>
       </div>
     </section>
     <section class="section alt" id="about">
@@ -244,6 +221,7 @@
         <span class="eyebrow">Why we’re bringing people together</span>
         <h2>Talent is everywhere. Access should be, too.</h2>
         <p class="section-lede">We’re developing a one-off forum to bring people together around the experiences, networks and opportunities that help Latino talent progress into senior and influential roles.</p>
+        <p class="mobile-aims">Listen · Connect · Move forward</p>
         <div class="cards">
           <article class="card"><span class="num">01 / CONNECT</span><h3>Build meaningful networks</h3><p>Meet peers, senior leaders and organisations committed to widening opportunity.</p></article>
           <article class="card"><span class="num">02 / LEARN</span><h3>Share routes forward</h3><p>Make space for practical insight on career progression, sponsorship and leadership.</p></article>

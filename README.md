@@ -1,6 +1,6 @@
 # The Latin Leadership Exchange website
 
-This is a small static website for The Latin Leadership Exchange with four pages: Home (`index.html`), About (`about.html`), The Event (`event.html`) and Get Involved (`get-involved.html`). `index.html` is the root landing page. Each page has a layout for its task: overview, editorial purpose, ticket information, and partner enquiry. It has no build step, database or analytics; the pages link to one another directly.
+This is a small static website for The Latin Leadership Exchange with four pages: Home (`index.html`), About (`about.html`), The Event (`event.html`) and Get Involved (`get-involved.html`). `index.html` is the root landing page. The same pages adapt to screen size: desktop gets a fuller event overview, while mobile keeps the key actions prominent and trims secondary detail. It has no build step, database or analytics; the pages link to one another directly.
 
 ## Preview locally
 
