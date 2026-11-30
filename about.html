@@ -135,6 +135,24 @@
     .about-principle h3 { margin:14px 0 8px; font-size:25px; font-weight:400; }
     .about-principle p { color:var(--muted); }
     @media(max-width:760px) { .about-hero .wrap,.about-story { grid-template-columns:1fr; gap:24px; } .about-hero { padding:66px 0; } .about-principles { grid-template-columns:1fr; } .about-principle + .about-principle { padding-left:0; border-left:0; border-top:1px solid var(--line); } .about-quote { margin:40px 0; padding-left:22px; } }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 28px); }
+      header { padding:14px 0; }
+      .brand { gap:9px; font-size:14px; }
+      .mark { width:34px; height:34px; flex:0 0 34px; }
+      header .nav > nav { flex-wrap:wrap; justify-content:flex-start; gap:8px 14px; }
+      header .nav > nav > .button { min-height:42px; margin-left:auto; padding:10px 12px; font-size:10px; }
+      h1,.about-hero h1 { font-size:clamp(42px,12vw,56px); }
+      .about-hero { padding:50px 0; }
+      .about-hero .about-lede { font-size:17px; }
+      .about-story h2,.section h2,.cta h2 { font-size:clamp(30px,9vw,40px); }
+      .about-story p { font-size:16px; }
+      .about-quote { font-size:30px; }
+      .button { min-height:44px; }
+      .detail { align-items:flex-start; flex-wrap:wrap; gap:5px 12px; }
+      .detail strong { max-width:65%; }
+      footer { font-size:12px; }
+    }
   </style>
 </head>
 <body>

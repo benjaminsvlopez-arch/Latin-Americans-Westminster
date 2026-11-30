@@ -150,6 +150,28 @@
     .event-status h2 { margin:8px 0; font-size:clamp(32px,4vw,46px); font-weight:400; line-height:1.08; }
     .event-status p { color:var(--muted); }
     @media(max-width:760px) { .event-hero-grid,.event-layout,.event-status .wrap { grid-template-columns:1fr; gap:28px; } .event-hero { padding:58px 0; } .ticket-panel { position:static; } .event-benefits { grid-template-columns:1fr; } }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 28px); }
+      header { padding:14px 0; }
+      .brand { gap:9px; font-size:14px; }
+      .mark { width:34px; height:34px; flex:0 0 34px; }
+      header .nav > nav { flex-wrap:wrap; justify-content:flex-start; gap:8px 14px; }
+      header .nav > nav > .button { min-height:42px; margin-left:auto; padding:10px 12px; font-size:10px; }
+      h1,.event-hero h1 { font-size:clamp(42px,12vw,56px); }
+      .event-hero { padding:48px 0; }
+      .event-hero .intro { font-size:17px; }
+      .event-meta { grid-template-columns:1fr 1fr; gap:0 12px; }
+      .event-meta strong { font-size:14px; }
+      .event-layout { gap:30px; }
+      .event-copy h2,.event-status h2 { font-size:clamp(30px,9vw,40px); }
+      .event-benefits { gap:20px; }
+      .ticket-panel { padding:21px; }
+      .ticket-panel .price { font-size:clamp(21px,6vw,27px); }
+      .ticket-panel .button { min-height:46px; }
+      .detail { align-items:flex-start; flex-wrap:wrap; gap:5px 12px; }
+      .detail strong { max-width:65%; }
+      footer { font-size:12px; }
+    }
   </style>
 </head>
 <body>

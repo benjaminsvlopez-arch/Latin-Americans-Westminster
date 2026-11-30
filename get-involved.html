@@ -143,6 +143,26 @@
     .partner-contact p { color:#dfe6f1; }
     .partner-contact .eyebrow { color:#d7b76a; }
     @media(max-width:760px) { .partner-hero-grid,.partner-route-grid { grid-template-columns:1fr; gap:30px; } .partner-hero { padding:55px 0; } .partner-route { padding:48px 0; } .route-points { grid-template-columns:1fr; } .partner-contact .wrap { align-items:flex-start; flex-direction:column; } }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 28px); }
+      header { padding:14px 0; }
+      .brand { gap:9px; font-size:14px; }
+      .mark { width:34px; height:34px; flex:0 0 34px; }
+      header .nav > nav { flex-wrap:wrap; justify-content:flex-start; gap:8px 14px; }
+      header .nav > nav > .button { min-height:42px; margin-left:auto; padding:10px 12px; font-size:10px; }
+      h1,.partner-hero h1 { font-size:clamp(42px,12vw,56px); }
+      .partner-hero { padding:45px 0; }
+      .partner-hero .intro { font-size:17px; }
+      .route-picker { padding:19px; }
+      .route-choice { gap:9px; }
+      .route-choice strong { font-size:14px; }
+      .partner-route h2,.partner-contact h2 { font-size:clamp(30px,9vw,40px); }
+      .partner-route p { font-size:15px; }
+      .route-points { gap:10px; }
+      .partner-contact { padding:48px 0; }
+      .partner-contact .button { min-height:46px; }
+      footer { font-size:12px; }
+    }
   </style>
 </head>
 <body>

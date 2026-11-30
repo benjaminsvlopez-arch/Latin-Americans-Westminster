@@ -172,13 +172,13 @@
     .home-page .section.alt .eyebrow { color:var(--coral); }
     .home-page .section.alt .section-lede { color:var(--muted); }
     .home-page .section.alt .card { border-color:var(--line); border-top:2px solid var(--coral); }
-    .home-page .event-box { border:1px solid var(--line); border-top:3px solid #244e9b; background:#fff; color:var(--ink); animation:none; }
-    .home-page .event-box h2 { color:var(--green); }
-    .home-page .event-box p { color:var(--muted); }
-    .home-page .event-box .eyebrow { color:var(--coral); }
-    .home-page .event-box .details,.home-page .event-box .detail { border-color:var(--line); }
-    .home-page .event-box .detail span:first-child { color:var(--muted); }
-    .home-page .event-box .detail strong { color:var(--green); }
+    .home-page .event-box { border:1px solid #15264b; border-top:3px solid #244e9b; background:#15264b; color:#fff; animation:none; }
+    .home-page .event-box h2 { color:#fff; }
+    .home-page .event-box p { color:#e1e6ef; }
+    .home-page .event-box .eyebrow { color:#a9c2eb; }
+    .home-page .event-box .details,.home-page .event-box .detail { border-color:#ffffff42; }
+    .home-page .event-box .detail span:first-child { color:#c7d0df; }
+    .home-page .event-box .detail strong { color:#fff; }
     @media(max-width:760px) {
       .home-page .home-hero { padding:44px 0 22px; }
       .home-meta { grid-template-columns:1fr; gap:9px; margin-top:22px; }
@@ -192,6 +192,26 @@
       .exchange-note span { font-size:11px; line-height:1.2; }
       .exchange-art { max-height:55svh; }
       .home-page .event-box { grid-template-columns:1fr; gap:20px; padding:25px; }
+    }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 28px); }
+      header { padding:14px 0; }
+      .brand { gap:9px; font-size:14px; }
+      .mark { width:34px; height:34px; flex:0 0 34px; }
+      header .nav > nav { flex-wrap:wrap; justify-content:flex-start; gap:8px 14px; }
+      header .nav > nav > .button { min-height:42px; margin-left:auto; padding:10px 12px; font-size:10px; }
+      h1 { font-size:clamp(42px,12vw,54px); }
+      .home-page .home-hero h1 { font-size:clamp(44px,13vw,60px); }
+      .home-meta strong { max-width:65%; text-align:right; }
+      .intro { font-size:17px; }
+      .section h2,.cta h2 { font-size:clamp(30px,9vw,40px); }
+      .button { min-height:44px; }
+      .actions { gap:8px 14px; }
+      .actions .text-link,.ticket-panel .text-link { display:inline-flex; align-items:center; min-height:44px; }
+      .card { padding:21px; }
+      .detail { align-items:flex-start; flex-wrap:wrap; gap:5px 12px; }
+      .detail strong { max-width:65%; }
+      footer { font-size:12px; }
     }
   </style>
 </head>
