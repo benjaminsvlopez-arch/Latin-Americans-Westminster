@@ -419,6 +419,50 @@
       .partner-page #partner-routes { padding-top:24px; }
       .partner-page #partner-routes .partner-route-grid { border-top:0; }
     }
+    /* ===== Restore motion + subtle colour inside the inset panels ===== */
+    @keyframes panelDrift { 0% { background-position:0% 50%; } 100% { background-position:100% 50%; } }
+    @keyframes panelSweep { 0%,12% { left:-55%; } 52%,100% { left:140%; } }
+    @keyframes heroArrive { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Dark panels: soft drifting blue gradient + slow light sweep */
+    .about-page .about-hero > .wrap, .event-page .event-hero > .wrap, .partner-page .partner-contact > .wrap, .about-page .section.alt > .wrap {
+      position:relative; overflow:hidden;
+      background:linear-gradient(115deg,#15264b 15%,#1c3b7d 50%,#15264b 85%); background-size:230% 230%;
+      animation:panelDrift 14s ease-in-out infinite alternate;
+    }
+    .about-page .about-hero > .wrap::after, .event-page .event-hero > .wrap::after, .partner-page .partner-contact > .wrap::after, .about-page .section.alt > .wrap::after {
+      content:""; position:absolute; top:-60%; left:-50%; width:28%; height:220%; pointer-events:none;
+      background:linear-gradient(90deg,transparent,#ffffff14,transparent); transform:rotate(18deg);
+      animation:panelSweep 11s ease-in-out infinite;
+    }
+    /* Gold eyebrows on dark, as originally */
+    .about-page .about-hero .eyebrow, .event-page .event-hero .eyebrow, .partner-page .partner-contact .eyebrow,
+    .about-page .section.alt .eyebrow, .about-page .about-principle b { color:#d7b76a; }
+    /* Soft blue-grey tint on light panels, as originally */
+    .partner-page .partner-hero > .wrap, .event-page .event-status > .wrap { background:#f1f4f9; }
+
+    /* Hero text arrives in sequence */
+    .about-hero .wrap > *, .event-hero-grid > *, .partner-hero-grid > * { animation:heroArrive .9s both; }
+    .about-hero .wrap > *:nth-child(2), .event-hero-grid > *:nth-child(2), .partner-hero-grid > *:nth-child(2) { animation-delay:.18s; }
+
+    @media (max-width:760px) {
+      /* Phone: same drift + sweep on the dark hero band */
+      .about-page .about-hero, .event-page .event-hero { position:relative; overflow:hidden; background:linear-gradient(115deg,#15264b 15%,#1c3b7d 50%,#15264b 85%); background-size:230% 230%; animation:panelDrift 14s ease-in-out infinite alternate; }
+      .about-page .about-hero::after, .event-page .event-hero::after { content:""; position:absolute; top:-60%; left:-50%; width:28%; height:220%; pointer-events:none; background:linear-gradient(90deg,transparent,#ffffff14,transparent); transform:rotate(18deg); animation:panelSweep 11s ease-in-out infinite; }
+      .about-hero .wrap > *, .event-hero-grid > *, .partner-hero-grid > * { animation-duration:.8s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-page .about-hero > .wrap, .event-page .event-hero > .wrap, .partner-page .partner-contact > .wrap, .about-page .section.alt > .wrap,
+      .about-page .about-hero, .event-page .event-hero, .about-page .about-hero > .wrap::after, .event-page .event-hero > .wrap::after,
+      .partner-page .partner-contact > .wrap::after, .about-page .section.alt > .wrap::after, .about-page .about-hero::after, .event-page .event-hero::after { animation:none !important; }
+    }
+    @media (max-width:760px) {
+      .about-page .about-hero > .wrap, .event-page .event-hero > .wrap, .partner-page .partner-contact > .wrap, .about-page .section.alt > .wrap,
+      .partner-page .partner-hero > .wrap, .event-page .event-status > .wrap { background:none !important; animation:none !important; overflow:visible; border:0; }
+      .about-page .about-hero > .wrap::after, .event-page .event-hero > .wrap::after, .partner-page .partner-contact > .wrap::after, .about-page .section.alt > .wrap::after { display:none; }
+      .about-page .section.alt > .wrap { color:var(--ink); padding:0; }
+      .about-page .about-hero > .wrap, .event-page .event-hero > .wrap { color:#fff; padding:0; }
+    }
   </style>
 </head>
 <body>
