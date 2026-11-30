@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -316,6 +315,89 @@
       .partner-contact h2 { margin:6px 0 0 !important; font-size:26px !important; }
       .partner-contact p { display:none; }
       .partner-contact .button { width:100%; }
+    }
+    /* ===== Mobile calm pass: less copy, more negative space ===== */
+    @media (max-width:760px) {
+      body { font-size:15px; }
+      .wrap { width:calc(100% - 48px); }
+      .eyebrow { display:none !important; }
+      .home-page .home-hero .eyebrow { display:block !important; }
+      main h1 { font-size:clamp(40px,12vw,52px) !important; margin:0 0 18px !important; }
+      .intro, .about-hero .about-lede { font-size:16px !important; line-height:1.55; }
+      .button { min-height:50px; }
+      .foot span:last-child { font-size:10.5px; opacity:.8; }
+      footer { padding:28px 0 32px; }
+
+      /* Accordion rows: roomier, quieter */
+      [data-acc-head] { padding-top:26px !important; padding-bottom:26px !important; }
+      [data-acc-body] p:nth-of-type(n+2), [data-acc-body] .text-link { display:none !important; }
+      [data-acc-body] { padding-bottom:26px !important; }
+
+      /* Home: one calm screen */
+      .home-page .home-hero { display:flex; flex-direction:column; justify-content:center; min-height:calc(100svh - 58px - 96px); padding:0 0 24px; }
+      .home-page .home-hero .eyebrow { margin-bottom:22px; }
+      .home-page .home-hero h1 { font-size:clamp(46px,14vw,60px) !important; margin-bottom:0 !important; }
+      .home-page .home-hero h1::after { margin:22px 0 0; }
+      .home-page .home-hero .intro { margin-top:22px; max-width:300px; }
+      .home-page .home-hero .actions { margin-top:34px; }
+      .home-page .home-hero .actions .button { width:auto; padding:14px 30px; }
+      .home-page .section.alt, .home-page #event { display:none; }
+      .home-page .cta { padding:0 0 34px; border-top:0; text-align:left; }
+      .home-page .cta h2 { display:none; }
+      .home-page .cta .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--line); }
+      .home-page .cta .button { width:auto; min-height:0; padding:0; border:0; background:none; color:var(--coral); font-family:"Palatino Linotype",Palatino,Georgia,serif; font-size:16px; letter-spacing:0; text-transform:none; font-weight:400; }
+      .home-page .cta .button::before { content:"For partners and organisations"; color:var(--muted); margin-right:0; }
+      .home-page .cta .wrap { gap:12px; }
+      .home-page .cta .button { font-size:0; }
+      .home-page .cta .button::before { font-size:14px; }
+      .home-page .cta .button::after { content:"→"; position:static; inset:auto; width:auto; background:none; transform:none; font-size:20px; color:var(--coral); margin-left:10px; }
+
+      /* About */
+      .about-page .about-hero { padding:52px 0 56px; }
+      .about-hero .about-lede { display:none; }
+      .about-page .section, .about-page .section.alt { padding:0; background:#fff; color:var(--ink); }
+      .about-page .section.alt::after { display:none; }
+      .about-page .section { padding-top:0; }
+      .about-page main > .section:first-of-type { padding-top:14px; }
+      .about-story .story-label { color:var(--ink); font:400 24px/1.2 "Palatino Linotype",Palatino,Georgia,serif; letter-spacing:-.01em; text-transform:none; }
+      .about-story h2 { display:none; }
+      .about-story { border-bottom:0; border-top:1px solid var(--line); }
+      .about-principles { margin-top:0; }
+      .about-principle, .about-principle + .about-principle { border-top:1px solid var(--line); }
+      .about-principle:last-child { border-bottom:0; }
+      .about-principle b { display:none; }
+      .about-principle h3 { color:var(--ink); font-size:24px !important; letter-spacing:-.01em; }
+      .about-principle p { color:var(--muted); font-size:15px; }
+      .about-principle [data-acc-head]::after, .section.alt [data-acc-head]::after { border-color:var(--coral); }
+      .about-quote { display:none; }
+      .about-page .about-story .button { display:none; }
+      .about-page .section:last-of-type .about-story { border-bottom:1px solid var(--line); }
+
+      /* Event */
+      .event-page .event-hero { padding:52px 0 40px; }
+      .event-hero .intro { display:none; }
+      .event-meta { margin-top:26px; }
+      .event-meta div:nth-child(2), .event-meta div:nth-child(4) { display:none; }
+      .event-page .section { padding:28px 0 0; }
+      .ticket-panel { padding:24px; background:#f6f7fb; box-shadow:none; }
+      .ticket-panel h2, .ticket-panel .price small, .ticket-panel .fine { display:none; }
+      .ticket-panel .price { margin:0 0 18px; padding:0 0 18px; border-top:0; font-size:24px; }
+      .event-copy h2 { display:none; }
+      .event-benefits { margin-top:6px; }
+      .event-benefit b { display:none; }
+      .event-benefit h3 { font-size:24px !important; letter-spacing:-.01em; }
+      .event-benefit:last-child { border-bottom:0; }
+      .event-layout > * { width:100%; min-width:0; }
+
+      /* Get involved */
+      .partner-page .partner-hero { padding:52px 0 34px; }
+      .partner-hero .intro { display:none; }
+      .partner-hero h1 { margin-bottom:0 !important; }
+      .route-index { display:none; }
+      .partner-route h2 { font-size:24px !important; }
+      #network .partner-route-grid { border-bottom:0; }
+      .partner-page .partner-contact { padding:40px 0 44px; background:#fff; color:var(--ink); border-top:1px solid var(--line); }
+      .partner-contact h2 { display:none; }
     }
   </style>
 </head>
