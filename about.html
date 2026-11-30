@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -155,6 +156,140 @@
       .detail strong { max-width:65%; }
       footer { font-size:12px; }
     }
+      /* ===== Mobile layer: sleek, minimal, accordion-led. Desktop (>760px) is untouched. ===== */
+    .menu-btn { display:none; }
+    .m-only { display:none; }
+    @media (max-width:760px) {
+      body { line-height:1.5; }
+      .d-only { display:none !important; }
+      .m-only { display:block; }
+      .wrap { width:calc(100% - 44px); }
+      [id] { scroll-margin-top:72px; }
+      .scroll-progress { height:2px; }
+      .motion-ready .reveal { transform:translateY(14px); transition-duration:.6s; }
+
+      /* Header + dropdown menu */
+      header { position:sticky; top:0; z-index:40; padding:0; background:rgba(255,255,255,.94); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+      header .nav { flex-direction:row; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+      .brand { min-width:0; gap:10px; font-size:14px; }
+      .brand span:last-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+      .mark { width:30px; height:30px; flex:0 0 30px; font-size:16px; }
+      .menu-btn { display:flex; flex-direction:column; justify-content:center; gap:6px; width:40px; height:40px; margin-right:-9px; padding:0 9px; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+      .menu-btn i { display:block; height:1px; background:var(--green); transition:transform .3s ease; }
+      header.open .menu-btn i:first-child { transform:translateY(3.5px) rotate(45deg); }
+      header.open .menu-btn i:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+      nav#site-nav { position:absolute; left:0; right:0; top:100%; display:flex; flex-direction:column; align-items:stretch; gap:0; width:auto; padding:4px 22px 16px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 26px 40px #101b3b14; font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; font-size:23px; letter-spacing:-.01em; font-weight:400; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+      header.open nav#site-nav { opacity:1; visibility:visible; transform:none; transition:opacity .25s ease, transform .25s ease, visibility 0s; }
+      nav#site-nav a { display:flex; align-items:center; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+      nav#site-nav a::after { display:none; }
+      nav#site-nav a[aria-current] { color:var(--coral); font-style:italic; }
+      nav#site-nav a.button { min-height:0; margin:0; padding:15px 0 2px; border:0; border-radius:0; background:none; box-shadow:none; transform:none; color:var(--coral); font:inherit; letter-spacing:inherit; text-transform:none; }
+      nav#site-nav a.button:hover { background:none; box-shadow:none; transform:none; }
+      nav#site-nav a.button::after { display:inline; content:"→"; position:static; inset:auto; width:auto; background:none; transform:none; transition:none; }
+
+      /* Type + spacing */
+      main h1 { margin:14px 0 12px !important; font-size:clamp(38px,11.5vw,48px) !important; line-height:1.02 !important; }
+      .section h2, .cta h2 { font-size:28px !important; line-height:1.1 !important; }
+      .intro { font-size:16px !important; margin:0; }
+      .button { min-height:48px; padding:14px 24px; }
+      .actions { margin-top:20px; }
+      .actions .text-link { display:none; }
+      .section { padding:34px 0; }
+      footer { padding:18px 0; }
+      .foot { gap:6px; font-size:11px; line-height:1.45; }
+
+      /* Accordions */
+      [data-acc-head] { position:relative; cursor:pointer; padding-right:34px; -webkit-tap-highlight-color:transparent; }
+      [data-acc-head]::after { content:""; position:absolute; right:4px; top:50%; width:8px; height:8px; border-right:1px solid var(--coral); border-bottom:1px solid var(--coral); transform:translateY(-70%) rotate(45deg); transition:transform .3s ease; }
+      .section.alt [data-acc-head]::after { border-color:#d7b76a; }
+      [data-acc].open > [data-acc-head]::after { transform:translateY(-30%) rotate(-135deg); }
+      [data-acc]:not(.open) > [data-acc-body] { display:none; }
+      [data-acc].open > [data-acc-body] { animation:accIn .35s ease both; }
+      @keyframes accIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+      /* Home */
+      .home-page .home-hero { padding:30px 0 6px; }
+      .home-page .home-hero .actions .button { width:100%; }
+      .home-page .section-lede, .home-page .event-box p, .home-page .cta p { display:none; }
+      .home-page .section.alt { padding:22px 0 26px; }
+      .home-page .section.alt .eyebrow { display:none; }
+      .home-page .section.alt h2 { margin:0 !important; }
+      .home-page .mobile-aims { margin:16px 0 0; }
+      .home-page #event.section { padding:8px 0 30px; }
+      .home-page .event-box { gap:14px; padding:22px; }
+      .home-page .event-box h2 { margin:6px 0 0 !important; font-size:25px !important; }
+      .home-page .cta { padding:30px 0 40px; border-top:1px solid var(--line); }
+      .home-page .cta h2 { margin:8px auto 18px !important; }
+      .home-page .cta .button { width:100%; }
+
+      /* About */
+      .about-page .about-hero { padding:34px 0 38px; }
+      .about-hero .wrap { display:block; }
+      .about-hero .about-lede { max-width:none; margin:0; font-size:16px; }
+      .about-page .section { padding:6px 0; }
+      .about-story { display:block; border-bottom:1px solid var(--line); }
+      .about-story [data-acc-head] { padding-top:20px; padding-bottom:20px; }
+      .about-story h2 { margin:6px 0 0 !important; font-size:24px !important; }
+      .about-story [data-acc-body] { padding-bottom:20px; }
+      .about-story p { margin:0 0 12px; font-size:16px !important; }
+      .about-page .section.alt { padding:26px 0 18px; }
+      .about-page .section.alt h2 { display:none; }
+      .about-principles { display:block; margin-top:12px; border-top:0; }
+      .about-principle, .about-principle + .about-principle { padding:0 !important; border-left:0; border-top:1px solid #ffffff2e; }
+      .about-principle:last-child { border-bottom:1px solid #ffffff2e; }
+      .about-principle [data-acc-head] { padding-top:16px; padding-bottom:16px; }
+      .about-principle b { display:block; margin-bottom:3px; color:#d7b76a; font-size:10px; }
+      .about-principle h3 { margin:0 !important; font-size:20px !important; }
+      .about-principle [data-acc-body] { padding-bottom:18px; }
+      .about-principle p { display:block !important; margin:0; font-size:15px; color:#c9d2e4; }
+      .about-quote { margin:22px 0 4px !important; padding:4px 0 4px 18px !important; font-size:23px !important; line-height:1.25; }
+      .about-page .about-story .button { width:100%; margin-top:4px; }
+
+      /* Event */
+      .event-page .event-hero { padding:30px 0 22px; }
+      .event-hero-grid { display:block; }
+      .event-hero .actions { display:none; }
+      .event-meta { margin-top:18px; }
+      .event-meta div { padding:11px 0; }
+      .event-page .section { padding:22px 0 10px; }
+      .event-layout { gap:22px; }
+      .ticket-panel { padding:20px; }
+      .ticket-panel h2 { font-size:26px !important; }
+      .ticket-panel > p:not(.fine) { display:none; }
+      .ticket-panel .price { margin:10px 0; padding:12px 0; }
+      .ticket-panel .fine { margin-top:10px; }
+      .event-copy { padding-top:0; }
+      .event-copy > p { display:none; }
+      .event-copy h2 { margin:6px 0 0 !important; font-size:24px !important; }
+      .event-benefits { display:block; margin-top:14px; }
+      .event-benefit { padding:0 !important; border-top:1px solid var(--line); }
+      .event-benefit:last-child { border-bottom:1px solid var(--line); }
+      .event-benefit [data-acc-head] { padding-top:15px; padding-bottom:15px; }
+      .event-benefit b { display:block; margin-bottom:3px; }
+      .event-benefit h3 { margin:0 !important; font-size:20px !important; }
+      .event-benefit [data-acc-body] { padding-bottom:16px; }
+      .event-benefit p { font-size:15px !important; line-height:1.5 !important; }
+      .event-status { display:none; }
+
+      /* Get involved */
+      .partner-page .partner-hero { padding:30px 0 18px; background:#fff; }
+      .partner-hero-grid { display:block; }
+      .partner-hero .button, .route-picker { display:none; }
+      .partner-page .partner-route { padding:0; border-bottom:0; background:#fff; }
+      .partner-route-grid { display:block; border-top:1px solid var(--line); }
+      #network .partner-route-grid { border-bottom:1px solid var(--line); }
+      .partner-route [data-acc-head] { padding-top:18px; padding-bottom:18px; }
+      .route-index { display:block; font-size:10px; }
+      .partner-route h2 { margin:4px 0 0 !important; font-size:23px !important; }
+      .partner-route [data-acc-body] { padding-bottom:20px; }
+      .partner-route p { margin:0 0 14px; font-size:15px; }
+      .route-points { display:none; }
+      .partner-page .partner-contact { padding:30px 0 34px; }
+      .partner-contact .wrap { gap:16px; }
+      .partner-contact h2 { margin:6px 0 0 !important; font-size:26px !important; }
+      .partner-contact p { display:none; }
+      .partner-contact .button { width:100%; }
+    }
   </style>
 </head>
 <body>
@@ -162,7 +297,8 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="The Latin Leadership Exchange home"><span class="mark" aria-hidden="true">L</span><span>The Latin Leadership Exchange</span></a>
-      <nav aria-label="Main navigation">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
+      <nav id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
         <a href="event.html">The event</a>
@@ -171,10 +307,10 @@
     </div>
   </header>
   <main id="top" class="about-page">
-    <section class="about-hero"><div class="wrap"><div><span class="eyebrow">About the exchange</span><h1>Ambition deserves <em>access.</em></h1></div><p class="about-lede">The Latin Leadership Exchange is being developed to connect Latino professionals and organisations around progression into leadership.</p></div></section>
-    <section class="section"><div class="wrap about-story"><div><span class="story-label">The reason</span><h2>Talent is everywhere. Opportunity should be, too.</h2></div><div><p>Career paths are shaped by more than ability. Relationships, sponsorship and access to influential rooms can all make a difference.</p><p>We’re developing a one-off forum where Latino professionals, allies and organisations can share experience and explore practical ways to widen routes into corporate leadership.</p><a class="text-link" href="event.html">Explore the proposed event →</a></div></div></section>
-    <section class="section alt"><div class="wrap"><span class="eyebrow">What guides the forum</span><h2>Listen first. Connect with purpose. Leave with action.</h2><div class="about-principles"><article class="about-principle"><b>01 / LISTEN</b><h3>Start with lived experience</h3><p>Make room for honest accounts of navigating careers and leadership.</p></article><article class="about-principle"><b>02 / CONNECT</b><h3>Build useful relationships</h3><p>Bring professionals, community organisations and employers into the conversation.</p></article><article class="about-principle"><b>03 / ACT</b><h3>Move ideas forward</h3><p>Turn discussion into practical next steps for people and organisations.</p></article></div></div></section>
-    <section class="section"><div class="wrap"><blockquote class="about-quote">“Make progression easier to see, and easier to reach.”</blockquote><div class="about-story"><div><span class="story-label">A work in progress</span><h2>Shaped with the people it is meant to serve.</h2></div><div><p>The forum is at an early planning stage. Its programme and partnerships are still developing, and we welcome perspectives from Latino professionals, charities, community groups and employers.</p><a class="button" href="get-involved.html">How to get involved</a></div></div></div></section>
+    <section class="about-hero"><div class="wrap"><div><span class="eyebrow">About the exchange</span><h1>Ambition deserves <em>access.</em></h1></div><p class="about-lede d-only">The Latin Leadership Exchange is being developed to connect Latino professionals and organisations around progression into leadership.</p><p class="about-lede m-only">Connecting Latino professionals and organisations around leadership.</p></div></section>
+    <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is everywhere. Opportunity should be, too.</h2></div><div data-acc-body><p>Career paths are shaped by more than ability. Relationships, sponsorship and access to influential rooms can all make a difference.</p><p>We’re developing a one-off forum where Latino professionals, allies and organisations can share experience and explore practical ways to widen routes into corporate leadership.</p><a class="text-link" href="event.html">Explore the proposed event →</a></div></div></section>
+    <section class="section alt"><div class="wrap"><span class="eyebrow">What guides the forum</span><h2>Listen first. Connect with purpose. Leave with action.</h2><div class="about-principles"><article class="about-principle" data-acc><div data-acc-head><b>01 / LISTEN</b><h3>Start with lived experience</h3></div><div data-acc-body><p>Make room for honest accounts of navigating careers and leadership.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>02 / CONNECT</b><h3>Build useful relationships</h3></div><div data-acc-body><p>Bring professionals, community organisations and employers into the conversation.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>03 / ACT</b><h3>Move ideas forward</h3></div><div data-acc-body><p>Turn discussion into practical next steps for people and organisations.</p></div></article></div></div></section>
+    <section class="section"><div class="wrap"><blockquote class="about-quote">“Make progression easier to see, and easier to reach.”</blockquote><div class="about-story" data-acc><div data-acc-head><span class="story-label">A work in progress</span><h2>Shaped with the people it is meant to serve.</h2></div><div data-acc-body><p>The forum is at an early planning stage. Its programme and partnerships are still developing, and we welcome perspectives from Latino professionals, charities, community groups and employers.</p><a class="button" href="get-involved.html">How to get involved</a></div></div></div></section>
   </main>
   <footer><div class="wrap foot"><span>© <span id="year">2026</span> The Latin Leadership Exchange</span><span>An independent event in development. No affiliation with or endorsement by the UK Parliament is implied.</span></div></footer>
   <script>
@@ -190,7 +326,7 @@
       if (reduceMotion || !('IntersectionObserver' in window)) return;
 
       document.body.classList.add('motion-ready');
-      const targets = document.querySelectorAll('header .brand, header nav, .section > .wrap > .eyebrow, .section h2, .section-lede, .section:not(.alt) .wrap > p, .card, .card > *, .event-box > *, .detail, .cta > .wrap > *, footer .foot > *');
+      const targets = document.querySelectorAll((window.matchMedia('(max-width:760px)').matches ? '' : 'header .brand, header nav, ') + '.section > .wrap > .eyebrow, .section h2, .section-lede, .section:not(.alt) .wrap > p, .card, .card > *, .event-box > *, .detail, .cta > .wrap > *, footer .foot > *');
       targets.forEach((target, index) => {
         target.classList.add('reveal');
         target.style.setProperty('--reveal-delay', `${(index % 6) * 75}ms`);
@@ -204,6 +340,45 @@
         });
       }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
       targets.forEach(target => observer.observe(target));
+    })();
+  </script>
+  <script>
+    (() => {
+      const mq = window.matchMedia('(max-width:760px)');
+      const header = document.querySelector('header');
+      const btn = header.querySelector('.menu-btn');
+      const setMenu = open => { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+      btn.addEventListener('click', e => { e.stopPropagation(); setMenu(!header.classList.contains('open')); });
+      document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+      header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+      const accs = [...document.querySelectorAll('[data-acc]')];
+      const head = a => a.querySelector('[data-acc-head]');
+      const setAcc = (a, open) => { a.classList.toggle('open', open); head(a).setAttribute('aria-expanded', open); };
+      accs.forEach(a => {
+        const h = head(a);
+        h.addEventListener('click', () => { if (mq.matches) setAcc(a, !a.classList.contains('open')); });
+        h.addEventListener('keydown', e => { if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setAcc(a, !a.classList.contains('open')); } });
+      });
+      const sync = () => {
+        accs.forEach(a => {
+          const h = head(a);
+          if (mq.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', a.classList.contains('open')); }
+          else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
+        });
+        if (!mq.matches) setMenu(false);
+      };
+      const openHash = () => {
+        try {
+          const t = location.hash.length > 1 && document.querySelector(location.hash);
+          const a = t && (t.closest('[data-acc]') || t.querySelector('[data-acc]'));
+          if (a && mq.matches) setAcc(a, true);
+        } catch (e) {}
+      };
+      mq.addEventListener('change', sync);
+      window.addEventListener('hashchange', openHash);
+      sync(); openHash();
     })();
   </script>
 </body>
