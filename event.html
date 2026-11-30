@@ -420,6 +420,33 @@
       .partner-page .partner-contact { padding:52px 0 56px; }
       footer { padding:34px 0 38px; }
     }
+    /* ===== Laptop view: inset panels with side margins, matching the homepage ===== */
+    @media (min-width:761px) {
+      /* Dark panels */
+      .about-page .about-hero, .event-page .event-hero, .partner-page .partner-contact { padding:44px 0 0; background:#fff; color:var(--ink); }
+      .about-page .about-hero > .wrap, .event-page .event-hero > .wrap, .partner-page .partner-contact > .wrap,
+      .about-page .section.alt > .wrap { padding:clamp(36px,5vw,64px); background:#15264b; border:1px solid #15264b; border-top:3px solid #244e9b; color:#fff; }
+      .about-page .section.alt { background:#fff; padding:44px 0; }
+      .about-page .section.alt::after { display:none; }
+      .partner-page .partner-contact { padding:44px 0 72px; }
+      .about-page .about-hero > .wrap .eyebrow, .event-page .event-hero > .wrap .eyebrow, .partner-page .partner-contact .eyebrow { color:#a9c2eb; }
+      .about-page .section.alt .eyebrow { color:#a9c2eb; }
+      .about-page .about-principles { border-top-color:#ffffff40; }
+      .about-page .about-principle + .about-principle { border-left-color:#ffffff40; }
+      .about-page .about-principle b { color:#a9c2eb; }
+      .about-page .about-principle p { color:#c9d2e4; }
+
+      /* Light panels */
+      .partner-page .partner-hero, .event-page .event-status { padding:44px 0 0; background:#fff; }
+      .event-page .event-status { padding:0 0 72px; }
+      .partner-page .partner-hero > .wrap, .event-page .event-status > .wrap { padding:clamp(36px,5vw,64px); background:#f7f8fb; border:1px solid var(--line); border-top:3px solid var(--coral); }
+
+      /* Partner routes: white, with contained hairlines instead of full-width bands */
+      .partner-page .partner-route, .partner-page .partner-route:nth-of-type(odd) { background:#fff; border-bottom:0; padding:0; }
+      .partner-page .partner-route-grid { padding-top:56px; padding-bottom:56px; border-top:1px solid var(--line); }
+      .partner-page #partner-routes { padding-top:24px; }
+      .partner-page #partner-routes .partner-route-grid { border-top:0; }
+    }
   </style>
 </head>
 <body>
