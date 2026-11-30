@@ -118,30 +118,23 @@
     }
     /* Home: white-led composition with one deep typographic panel */
     .home-page .home-hero { padding:88px 0 96px; background:#fff; animation:none; }
-    .home-hero-grid { display:grid; grid-template-columns:1.15fr .75fr; align-items:center; gap:70px; }
-    .home-page .home-hero .eyebrow, .home-page .home-hero h1, .home-page .home-hero .intro, .home-page .home-hero .actions, .home-brand-panel { animation:arrive .85s both; }
+    .home-hero-grid { display:block; max-width:900px; }
+    .home-page .home-hero .eyebrow, .home-page .home-hero h1, .home-page .home-hero .intro, .home-page .home-hero .actions { animation:arrive .85s both; }
     .home-page .home-hero h1 { animation-delay:.1s; }
     .home-page .home-hero .intro { animation-delay:.2s; }
     .home-page .home-hero .actions { animation-delay:.3s; }
     .home-page .home-hero h1 { max-width:700px; color:var(--green); font-size:clamp(58px,7vw,92px); }
     .home-page .home-hero h1 span { color:var(--coral); }
+    .home-page .home-hero h1::after { content:""; display:block; width:48px; height:2px; margin-top:18px; background:#244e9b; }
     .home-page .home-hero .eyebrow { color:var(--coral); }
     .home-page .button { background:var(--green); border-color:var(--green); }
-    .home-brand-panel { position:relative; display:flex; min-height:370px; flex-direction:column; justify-content:space-between; overflow:hidden; padding:30px; background:var(--green); color:#fff; }
-    .home-brand-panel::before { content:""; position:absolute; inset:15px; border:1px solid #ffffff32; pointer-events:none; }
-    .home-brand-panel::after { content:""; position:absolute; top:30px; right:30px; width:42px; height:2px; background:var(--coral); }
-    .panel-kicker { z-index:1; font:700 10px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#d7dfeb; }
-    .panel-monogram { z-index:1; display:flex; align-items:baseline; gap:12px; font-size:clamp(90px,12vw,148px); line-height:.8; letter-spacing:-.1em; }
-    .panel-monogram span:last-child { color:#dce5f4; font-style:italic; }
-    .panel-foot { z-index:1; display:flex; align-items:end; justify-content:space-between; gap:20px; border-top:1px solid #ffffff42; padding-top:15px; font-size:13px; line-height:1.3; }
-    .panel-foot small { color:#d7dfeb; font:10px Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; text-align:right; }
     .home-page .event-box { border-color:var(--green); background:var(--green); background-size:auto; animation:none; }
     .home-page .section.alt { background:#f2f4f8; color:var(--ink); }
     .home-page .section.alt::after { display:none; }
     .home-page .section.alt .eyebrow { color:var(--coral); }
     .home-page .section.alt .section-lede { color:var(--muted); }
     .home-page .section.alt .card { border-color:var(--line); border-top:2px solid var(--coral); }
-    @media(max-width:760px) { .home-page .home-hero { padding:58px 0; } .home-hero-grid { grid-template-columns:1fr; gap:35px; } .home-brand-panel { min-height:300px; } .panel-monogram { font-size:112px; } }
+    @media(max-width:760px) { .home-page .home-hero { padding:58px 0; } }
     /* A compact pinned story: the exchange structure assembles from voices, routes and access. */
     .home-page .home-hero { padding:50px 0 26px; }
     .home-page .home-hero .eyebrow, .home-page .home-hero h1, .home-page .home-hero .intro, .home-page .home-hero .actions { animation:arrive .8s both; }
@@ -179,7 +172,7 @@
     .home-page .section.alt .eyebrow { color:var(--coral); }
     .home-page .section.alt .section-lede { color:var(--muted); }
     .home-page .section.alt .card { border-color:var(--line); border-top:2px solid var(--coral); }
-    .home-page .event-box { border:1px solid var(--line); border-top:3px solid var(--green); background:#fff; color:var(--ink); animation:none; }
+    .home-page .event-box { border:1px solid var(--line); border-top:3px solid #244e9b; background:#fff; color:var(--ink); animation:none; }
     .home-page .event-box h2 { color:var(--green); }
     .home-page .event-box p { color:var(--muted); }
     .home-page .event-box .eyebrow { color:var(--coral); }
@@ -223,11 +216,6 @@
           <h1>Make room at the <span>top.</span></h1>
           <p class="intro">A gathering for Latino professionals, allies and organisations working to open more routes into leadership and the corporate world.</p>
           <div class="actions"><a class="button" href="event.html">Explore the event</a><a class="text-link" href="about.html">Discover the purpose ↓</a></div>
-        </div>
-        <div class="home-brand-panel" aria-label="The Latin Leadership Exchange monogram and identity">
-          <span class="panel-kicker">Connect · Share · Progress</span>
-          <div class="panel-monogram" aria-hidden="true"><span>L</span><span>E</span></div>
-          <div class="panel-foot"><span>The Latin Leadership<br>Exchange</span><small>Leadership<br>in conversation</small></div>
         </div>
       </div>
     </section>
