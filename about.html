@@ -525,13 +525,24 @@
     }
     /* Mobile: show the full 'The reason' text (it opens by default) */
     @media (max-width:760px) {
-      .about-story [data-acc-body] p { display:block !important; }
-      .read-more { display:none !important; }
-      .reason-more { display:block !important; }
+      .about-story [data-acc-body] > p { display:block !important; }
+      .about-story [data-acc-body] .read-more { display:inline-block !important; }
+      .about-story .reason-more > p:not(.m-hide) { display:block !important; }
     }
     /* Laptop: The reason shows a short preview and a Read more toggle */
     .read-more { display:inline-block; margin-top:6px; padding:0 0 3px; border:0; border-bottom:1px solid var(--coral); background:none; font:400 14px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; letter-spacing:.02em; color:var(--coral); cursor:pointer; }
     .read-more:focus-visible { outline:2px solid var(--coral); outline-offset:3px; }
+    /* Mobile-only: quiet detail rows */
+    .m-index, .m-pair, .m-prog { display:none; }
+    @media (max-width:760px) {
+      .m-hide { display:none !important; }
+      .m-pair { display:block; margin-top:30px; border-top:1px solid var(--line); }
+      .m-pair > div { padding:18px 0 18px; }
+      .m-pair > div + div { border-top:1px solid var(--line); }
+      .m-label { display:block; margin-bottom:10px; font:400 11px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--coral); }
+      .m-line { font:400 19px/1.45 "Palatino Linotype",Palatino,Georgia,serif; color:var(--green); }
+      .m-prog { display:inline-block; margin-top:20px; font:400 14px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; color:var(--coral); border-bottom:1px solid var(--coral); padding-bottom:3px; }
+    }
   </style>
 </head>
 <body>
@@ -551,7 +562,7 @@
   <div class="scrim" aria-hidden="true"></div>
   <main id="top" class="about-page">
     <section class="about-hero"><div class="wrap"><div><span class="eyebrow">About the organisation</span><h1>Progression deserves <em>access.</em></h1></div><p class="about-lede m-only">An independent platform for dialogue on careers, progression and leadership in the corporate world.</p></div></section>
-    <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is widespread. Opportunity should be equally so.</h2></div><div data-acc-body><p>Career progression is shaped by more than ability alone. Relationships, sponsorship and access to influential forums all bear on outcomes.</p><p>The inaugural event, to be held at Westminster, brings together professionals, employers and institutions to examine practical ways of widening routes into corporate careers.</p><div class="reason-more" id="reasonMore"><p>We are hosting the inaugural event because progression in the corporate world is still shaped by who people know, who sponsors them and which rooms they can access, not by ability alone. Bringing those conversations into one room is a practical way to take that gap seriously.</p><p>For people early in their careers, the event offers a clearer view of the routes available and of those who have already travelled them. For people already on the ladder, it offers practical insight into sponsorship, networks and the decisions that shape advancement. For employers and institutions, it is an opportunity to hear directly from the people they want to retain and promote.</p><p>Holding the event at Westminster, with a Member of the House of Lords as our benefactor, gives these conversations a setting that reflects their importance.</p><p>The event is open to anyone on the corporate ladder, or looking to join it: early-career professionals, people in middle management, senior leaders and those preparing to enter the corporate world, along with the employers and organisations who support them.</p></div><button type="button" class="text-link read-more" aria-expanded="false" aria-controls="reasonMore">Read more</button></div></div></section>
+    <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is widespread. Opportunity should be equally so.</h2></div><div data-acc-body><p>Career progression is shaped by more than ability alone. Relationships, sponsorship and access to influential forums all bear on outcomes.</p><p>The inaugural event, to be held at Westminster, brings together professionals, employers and institutions to examine practical ways of widening routes into corporate careers.</p><div class="reason-more" id="reasonMore"><p>We are hosting the inaugural event because progression in the corporate world is still shaped by who people know, who sponsors them and which rooms they can access, not by ability alone. Bringing those conversations into one room is a practical way to take that gap seriously.</p><p class="m-hide">For people early in their careers, the event offers a clearer view of the routes available and of those who have already travelled them. For people already on the ladder, it offers practical insight into sponsorship, networks and the decisions that shape advancement. For employers and institutions, it is an opportunity to hear directly from the people they want to retain and promote.</p><p>Holding the event at Westminster, with a Member of the House of Lords as our benefactor, gives these conversations a setting that reflects their importance.</p><div class="m-pair"><div><span class="m-label">Who it is for</span><div class="m-line">Early and mid-career professionals, senior leaders, and anyone looking to join the corporate ladder.</div></div><div><span class="m-label">Who is in the room</span><div class="m-line">Senior leaders from Fortune 500 companies, exciting tech start-ups, influential policymakers and our community.</div></div></div><p class="m-hide">The event is open to anyone on the corporate ladder, or looking to join it: early-career professionals, people in middle management, senior leaders and those preparing to enter the corporate world, along with the employers and organisations who support them.</p><p class="m-hide">Expect a fireside chat, a panel discussion, a keynote and time for networking. Catering, photography and video on site, with industry leaders, start-ups, policymakers and our community in one relaxed room.</p><a class="m-prog" href="event.html">See the programme</a></div><button type="button" class="text-link read-more" aria-expanded="false" aria-controls="reasonMore">Read more</button></div></div></section>
     <section class="section alt"><div class="wrap"><span class="eyebrow">What guides the inaugural event</span><h2>Listen first. Connect with purpose. Leave with action.</h2><div class="stepper" data-s="0">
 <div class="stepper-nodes" role="tablist" aria-label="Principles">
 <button type="button" role="tab" aria-selected="true" data-s="0"><i>01</i>Listen</button>
@@ -697,19 +708,13 @@
     (() => {
       const btn = document.querySelector('.read-more');
       const more = document.getElementById('reasonMore');
-      const desk = window.matchMedia('(min-width:761px)');
       let open = false;
       const apply = () => {
-        if (desk.matches) {
-          more.hidden = !open;
-          btn.textContent = open ? 'Read less' : 'Read more';
-          btn.setAttribute('aria-expanded', String(open));
-        } else {
-          more.hidden = false;
-        }
+        more.hidden = !open;
+        btn.textContent = open ? 'Read less' : 'Read more';
+        btn.setAttribute('aria-expanded', String(open));
       };
       btn.addEventListener('click', () => { open = !open; apply(); });
-      desk.addEventListener('change', apply);
       apply();
     })();
   </script>
